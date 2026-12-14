@@ -1,0 +1,17 @@
+# Keil build output (the .hex is kept so the simulation runs without building)
+FlameGas/MDK-ARM/**/*.o
+FlameGas/MDK-ARM/**/*.d
+FlameGas/MDK-ARM/**/*.axf
+FlameGas/MDK-ARM/**/*.map
+FlameGas/MDK-ARM/**/*.htm
+FlameGas/MDK-ARM/**/*.lnp
+FlameGas/MDK-ARM/**/*.sct
+FlameGas/MDK-ARM/**/*.dep
+FlameGas/MDK-ARM/DebugConfig/
+*.uvguix.*
+
+# Proteus backups and user settings
+Project Backups/
+*.workspace
+*.pdsbad
+debug.log
