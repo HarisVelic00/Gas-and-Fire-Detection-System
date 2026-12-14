@@ -20,16 +20,18 @@ flowchart LR
     G[MQ-2 gas sensor] --> PA3
     F[Flame sensor] --> PA4
     PA3 & PA4 --> M[STM32F103C6]
+    PA3 -. interrupt .-> M
     M -- PA1, PA2 --> GA[Fan, red LED, buzzer]
     M -- PA9 --> FA[Orange LED, buzzer]
+    M -- PA6 --> GL[Green LED]
     M -- PB10-PB15 --> L[LCD]
 ```
 
 - **Gas detected:** the fan starts, the red LED and buzzer turn on, and the LCD shows `GAS DETECTED: Y` and `FAN ACTIVATED!`.
 - **Fire detected:** the orange LED and buzzer turn on, and the LCD shows `FIRE DETECTED: Y`.
-- **Interrupt:** a rising edge on the gas sensor pin (PA3) also triggers an interrupt that toggles the green LED.
+- **Green LED (interrupt demo):** PA3 is also set up as an external interrupt. Every time the gas sensor output goes from 0 to 1, the interrupt handler runs and toggles the green LED on PA6, so it flips on at one detection and off at the next. It does not show whether gas is present right now; the LCD, fan and red LED do that. The handler is `HAL_GPIO_EXTI_Callback` in `Core/Src/main.c`.
 
-The outputs are active low, so a pin goes low to switch its device on.
+The fan, gas alarm and fire alarm outputs are active low, so a pin goes low to switch its device on. The green LED on PA6 is only toggled by the interrupt.
 
 | Pin          | Connected to                       |
 | ------------ | ---------------------------------- |
@@ -37,7 +39,7 @@ The outputs are active low, so a pin goes low to switch its device on.
 | PA2          | Gas alarm (red LED and buzzer)     |
 | PA3          | Gas sensor OUT (also an interrupt) |
 | PA4          | Flame sensor OUT                   |
-| PA6          | Green LED                          |
+| PA6          | Green LED (toggled by the PA3 interrupt) |
 | PA9          | Fire alarm (orange LED and buzzer) |
 | PB10, PB11   | LCD RS, E                          |
 | PB12 to PB15 | LCD D4 to D7                       |
