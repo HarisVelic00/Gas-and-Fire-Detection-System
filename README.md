@@ -31,16 +31,16 @@ flowchart LR
 
 The outputs are active low, so a pin goes low to switch its device on.
 
-| Pin | Connected to |
-| --- | --- |
-| PA1 | Fan |
-| PA2 | Gas alarm (red LED and buzzer) |
-| PA3 | Gas sensor OUT (also an interrupt) |
-| PA4 | Flame sensor OUT |
-| PA6 | Green LED |
-| PA9 | Fire alarm (orange LED and buzzer) |
-| PB10, PB11 | LCD RS, E |
-| PB12 to PB15 | LCD D4 to D7 |
+| Pin          | Connected to                       |
+| ------------ | ---------------------------------- |
+| PA1          | Fan                                |
+| PA2          | Gas alarm (red LED and buzzer)     |
+| PA3          | Gas sensor OUT (also an interrupt) |
+| PA4          | Flame sensor OUT                   |
+| PA6          | Green LED                          |
+| PA9          | Fire alarm (orange LED and buzzer) |
+| PB10, PB11   | LCD RS, E                          |
+| PB12 to PB15 | LCD D4 to D7                       |
 
 ## Requirements
 
@@ -57,10 +57,13 @@ Proteus has no MQ-2 or flame sensor, so the project uses third-party models from
    - `FlameSensorTEP.LIB`, `FlameSensorTEP.IDX`, `FlameSensorTEP.HEX`
 
    The folder is usually:
+
    ```
    C:\ProgramData\Labcenter Electronics\Proteus 9 Professional\Library
    ```
-   (or `Proteus 8 Professional\LIBRARY`). `ProgramData` is hidden in File Explorer; type the path in the address bar. You need administrator permission to copy there.
+
+   (or `Proteus 8 Professional\LIBRARY`). `ProgramData` is hidden in File Explorer, type the path in the address bar. You need administrator permission to copy there.
+
 3. Start Proteus again.
 4. **Set the sensors' program files.** Open the project and do this for each of the two sensors: double-click it, click the folder icon next to "Program File" and select its `.HEX` file.
    - MQ-2 gas sensor: `GasSensorTEP.HEX`
