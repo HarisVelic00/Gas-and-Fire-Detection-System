@@ -1,14 +1,17 @@
 # Gas and Fire Detection System (STM32 + Proteus)
 
-A real-time safety system simulated in Proteus. A gas sensor starts a ventilation fan and a fire sensor sets off an alarm, while an LCD shows what is detected. A university project for *Embedded and Real-Time Systems*.
+A real-time safety system simulated in Proteus. A gas sensor starts a ventilation fan and a fire sensor sets off an alarm, while an LCD shows what is detected.
 
 Made with Proteus, Keil µVision and STM32CubeMX for the STM32F103C6.
 
-| Nothing detected | Gas and fire |
-| --- | --- |
-| ![Idle](images/idle.png) | ![Gas and fire](images/gas-and-fire.png) |
-| **Gas only** | **Fire only** |
-| ![Gas](images/gas.png) | ![Fire](images/fire.png) |
+<p align="center">
+  <img src="images/idle.png" width="48%" alt="Nothing detected">
+  <img src="images/gas-and-fire.png" width="48%" alt="Gas and fire detected">
+</p>
+<p align="center">
+  <img src="images/gas.png" width="48%" alt="Gas detected only">
+  <img src="images/fire.png" width="48%" alt="Fire detected only">
+</p>
 
 ## How it works
 
@@ -59,30 +62,34 @@ Proteus has no MQ-2 or flame sensor, so the project uses third-party models from
    ```
    (or `Proteus 8 Professional\LIBRARY`). `ProgramData` is hidden in File Explorer; type the path in the address bar. You need administrator permission to copy there.
 3. Start Proteus again.
+4. **Set the sensors' program files.** Open the project and do this for each of the two sensors: double-click it, click the folder icon next to "Program File" and select its `.HEX` file.
+   - MQ-2 gas sensor: `GasSensorTEP.HEX`
+   - Flame sensor: `FlameSensorTEP.HEX`
+
+   Choose the copies you placed in the Proteus library folder, or the ones in this project's `proteus-libraries` folder.
 
 ## Run the simulation
 
 1. Open `FlameGas.pdsprj`.
-2. Press **Play**. The firmware is loaded from `FlameGas/MDK-ARM/FlameGas/FlameGas.hex`.
+2. Press **Play**. The firmware is loaded from `MDK-ARM/FlameGas/FlameGas.hex`.
 3. Click the small test pins on the MQ-2 and the flame sensor to switch each between 1 (detected) and 0.
 
-If a sensor is missing or shows an error, the library files are not installed. If the microcontroller shows a program error, check that the `.hex` path is still correct.
+If a sensor is missing, the library files are not installed. If a sensor does nothing, its Program File is not set (see step 4 above). If the microcontroller shows a program error, check that the `.hex` path is still correct.
 
 ## Rebuild the firmware
 
-Open `FlameGas/MDK-ARM/FlameGas.uvprojx` in Keil and press **F7**. To regenerate the project, use `FlameGas/FlameGas.ioc` in STM32CubeMX.
+Open `MDK-ARM/FlameGas.uvprojx` in Keil and press **F7**. To regenerate the project, use `FlameGas.ioc` in STM32CubeMX.
 
 ## Project structure
 
 ```
-FlameGas/
-  Core/                  Application code (main.c)
-  Drivers/               STM32 HAL and CMSIS
-  MDK-ARM/               Keil project, LCD driver and compiled .hex
-  FlameGas.ioc           STM32CubeMX configuration
-FlameGas.pdsprj          Proteus project
+Core/                    Application code (main.c)
+Drivers/                 STM32 HAL and CMSIS
+MDK-ARM/                 Keil project, LCD driver and compiled .hex
 proteus-libraries/       Gas and flame sensor models for Proteus
 images/                  Simulation screenshots
+FlameGas.pdsprj          Proteus project
+FlameGas.ioc             STM32CubeMX configuration
 ```
 
 ## Credits
