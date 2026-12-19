@@ -4,16 +4,19 @@ A real-time safety system simulated in Proteus. A gas sensor starts a ventilatio
 
 Made with Proteus, Keil µVision and STM32CubeMX for the STM32F103C6.
 
-**<table>
+<table>
   <tr>
     <td width="50%" align="center"><img src="images/idle.png" width="100%" alt="Nothing detected"><br><sub>Nothing detected</sub></td>
     <td width="50%" align="center"><img src="images/gas-and-fire.png" width="100%" alt="Gas and fire detected"><br><sub>Gas and fire detected</sub></td>
   </tr>
+</table>
+
+<table>
   <tr>
     <td width="50%" align="center"><img src="images/gas.png" width="100%" alt="Gas detected only"><br><sub>Gas detected only</sub></td>
     <td width="50%" align="center"><img src="images/fire.png" width="100%" alt="Fire detected only"><br><sub>Fire detected only</sub></td>
   </tr>
-</table>**
+</table>
 
 ## How it works
 
